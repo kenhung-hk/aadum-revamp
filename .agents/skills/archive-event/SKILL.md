@@ -39,7 +39,7 @@ Add the new `ArchiveEvent` object at the **top** of `archiveEvents` in `src/data
 ## 4. Verify & Publish
 ```bash
 npm run build
-git add public/images/events src/data/archive.ts src/data/site.ts
+git add public/images/archive public/images/events src/data/archive.ts src/data/site.ts
 git commit -m "content(archive): add <event title>"
 git push origin main
 ```
