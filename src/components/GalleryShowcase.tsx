@@ -1,12 +1,15 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { MapPin, X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import { MapPin, X, ChevronLeft, ChevronRight, Maximize2, Images } from "lucide-react";
 import { featuredGallery } from "@/data/site";
 import { assetPath } from "@/lib/assets";
 
 export function GalleryShowcase() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState(false);
+
+  const visibleItems = expanded ? featuredGallery : featuredGallery.slice(0, 8);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -26,12 +29,12 @@ export function GalleryShowcase() {
   return (
     <div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {featuredGallery.map((item, idx) => (
+        {visibleItems.map((item, idx) => (
           <button
             key={item.src}
             type="button"
             onClick={() => setActiveIndex(idx)}
-            className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-navy-900 border border-hairline text-left cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300"
+            className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-navy-900 border border-white/10 text-left cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300"
           >
             <img
               src={assetPath(item.src)}
@@ -64,6 +67,21 @@ export function GalleryShowcase() {
           </button>
         ))}
       </div>
+
+      {featuredGallery.length > 8 && (
+        <div className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => setExpanded((e) => !e)}
+            className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-white/8 hover:bg-white/15 text-white border border-white/15 text-sm font-medium transition-colors cursor-pointer"
+          >
+            <Images className="w-4 h-4 text-sono-400" />
+            {expanded
+              ? "Show Curated Highlights (8)"
+              : `View All ${featuredGallery.length} Workshop & Conference Photos`}
+          </button>
+        </div>
+      )}
 
       {/* Lightbox */}
       {activeIndex !== null && (

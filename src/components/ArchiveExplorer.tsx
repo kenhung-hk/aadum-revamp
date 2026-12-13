@@ -1,8 +1,18 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Search, Calendar, MapPin, Camera, Filter, X } from "lucide-react";
-import { archiveEvents, type EventCategory } from "@/data/archive";
+import { useState, useMemo, useEffect } from "react";
+import {
+  Search,
+  Calendar,
+  MapPin,
+  Camera,
+  Filter,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+} from "lucide-react";
+import { archiveEvents, type ArchiveEvent, type EventCategory } from "@/data/archive";
 import { assetPath } from "@/lib/assets";
 
 const years = ["All", 2026, 2025, 2024] as const;
@@ -25,11 +35,43 @@ const regions = [
   "Asia-Pacific",
 ];
 
+interface LightboxState {
+  event: ArchiveEvent;
+  index: number;
+}
+
 export function ArchiveExplorer() {
   const [query, setQuery] = useState("");
   const [selectedYear, setSelectedYear] = useState<"All" | number>("All");
   const [selectedCategory, setSelectedCategory] = useState<"All" | EventCategory>("All");
   const [selectedRegion, setSelectedRegion] = useState<string>("All");
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (!lightbox) return;
+      const total = lightbox.event.images.length;
+      if (e.key === "Escape") setLightbox(null);
+      if (e.key === "ArrowRight" && total > 1) {
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % total } : null
+        );
+      }
+      if (e.key === "ArrowLeft" && total > 1) {
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index - 1 + total) % total } : null
+        );
+      }
+    }
+    if (lightbox) {
+      window.addEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [lightbox]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -54,6 +96,11 @@ export function ArchiveExplorer() {
     }
     return [...map.entries()].sort((a, b) => b[0] - a[0]);
   }, [filtered]);
+
+  const totalPhotos = useMemo(
+    () => filtered.reduce((sum, ev) => sum + ev.images.length, 0),
+    [filtered]
+  );
 
   const hasFilters =
     query.trim() !== "" ||
@@ -170,7 +217,7 @@ export function ArchiveExplorer() {
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted pt-1">
           <span>
             Showing <strong className="text-navy-900">{filtered.length}</strong> of{" "}
-            {archiveEvents.length} documented workshops, lectures &amp; symposia
+            {archiveEvents.length} documented events ({totalPhotos} photos)
           </span>
           {hasFilters && (
             <button
@@ -195,7 +242,7 @@ export function ArchiveExplorer() {
           <button
             type="button"
             onClick={clearFilters}
-            className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy-900 text-white text-sm font-medium cursor-pointer"
+            className="mt-2 inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-navy-900 text-white text-sm font-medium cursor-pointer"
           >
             Show All {archiveEvents.length} Events
           </button>
@@ -214,63 +261,237 @@ export function ArchiveExplorer() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {items.map((ev) => (
-                  <article
-                    key={ev.id}
-                    className="bg-white rounded-2xl border border-hairline hover:border-sono-500/35 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4"
-                  >
-                    <div className="space-y-3">
-                      {ev.coverImage && (
-                        <div className="aspect-[16/9] rounded-xl overflow-hidden bg-navy-950 mb-4 border border-hairline">
-                          <img
-                            src={assetPath(ev.coverImage)}
-                            alt={ev.title}
-                            loading="lazy"
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      )}
+                {items.map((ev) => {
+                  const visibleThumbs = ev.images.slice(0, 4);
+                  const extraCount = Math.max(0, ev.images.length - 4);
 
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span
-                          className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${categoryColor(
-                            ev.category
-                          )}`}
-                        >
-                          {ev.category}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-xs font-mono text-muted">
-                          <MapPin className="w-3 h-3 text-sono-500" />
-                          {ev.region}
-                        </span>
+                  return (
+                    <article
+                      key={ev.id}
+                      className="bg-white rounded-2xl border border-hairline hover:border-sono-500/35 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4"
+                    >
+                      <div className="space-y-3.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span
+                            className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${categoryColor(
+                              ev.category
+                            )}`}
+                          >
+                            {ev.category}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-xs font-mono text-muted">
+                            <MapPin className="w-3 h-3 text-sono-500" />
+                            {ev.region}
+                          </span>
+                        </div>
+
+                        <h3 className="font-display text-lg font-semibold text-navy-900 leading-snug">
+                          {ev.title}
+                        </h3>
+
+                        {ev.description && (
+                          <p className="text-sm text-muted leading-relaxed">{ev.description}</p>
+                        )}
+
+                        {/* Event Photo Gallery Strip */}
+                        {ev.images.length === 1 && (
+                          <button
+                            type="button"
+                            onClick={() => setLightbox({ event: ev, index: 0 })}
+                            className="group/img relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 border border-hairline cursor-pointer block"
+                            aria-label={`View photo from ${ev.title}`}
+                          >
+                            <img
+                              src={assetPath(ev.images[0])}
+                              alt={ev.title}
+                              loading="lazy"
+                              className="w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-105"
+                            />
+                            <span className="absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-navy-950/75 text-white opacity-0 group-hover/img:opacity-100 transition-opacity">
+                              <Maximize2 className="w-3.5 h-3.5" />
+                            </span>
+                          </button>
+                        )}
+
+                        {ev.images.length > 1 && (
+                          <div
+                            className={`grid gap-2 ${
+                              ev.images.length === 2
+                                ? "grid-cols-2"
+                                : ev.images.length === 3
+                                  ? "grid-cols-3"
+                                  : "grid-cols-2 sm:grid-cols-4"
+                            }`}
+                          >
+                            {visibleThumbs.map((img, idx) => {
+                              const isLastWithMore = idx === 3 && extraCount > 0;
+                              return (
+                                <button
+                                  key={img}
+                                  type="button"
+                                  onClick={() => setLightbox({ event: ev, index: idx })}
+                                  className="group/thumb relative aspect-[4/3] rounded-lg overflow-hidden bg-slate-100 border border-hairline cursor-pointer block"
+                                  aria-label={`View photo ${idx + 1} of ${ev.images.length} from ${ev.title}`}
+                                >
+                                  <img
+                                    src={assetPath(img)}
+                                    alt={`${ev.title} — photo ${idx + 1}`}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
+                                  />
+                                  {isLastWithMore ? (
+                                    <div className="absolute inset-0 bg-navy-950/65 flex items-center justify-center text-white font-mono text-sm font-semibold">
+                                      +{extraCount} more
+                                    </div>
+                                  ) : (
+                                    <div className="absolute inset-0 bg-navy-950/0 group-hover/thumb:bg-navy-950/20 transition-colors" />
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
 
-                      <h3 className="font-display text-lg font-semibold text-navy-900 leading-snug">
-                        {ev.title}
-                      </h3>
-
-                      {ev.description && (
-                        <p className="text-sm text-muted leading-relaxed">{ev.description}</p>
-                      )}
-                    </div>
-
-                    <div className="pt-3 border-t border-hairline/80 flex items-center justify-between text-xs text-muted">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-ink/80">
-                        <Calendar className="w-3.5 h-3.5 text-sono-500" />
-                        {ev.date || String(ev.year)}
-                      </span>
-                      {ev.photoCount > 0 && (
-                        <span className="inline-flex items-center gap-1 text-slate-500">
-                          <Camera className="w-3.5 h-3.5" />
-                          {ev.photoCount} {ev.photoCount === 1 ? "photo" : "photos"} documented
+                      <div className="pt-3 border-t border-hairline/80 flex items-center justify-between gap-2 text-xs text-muted">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-ink/80">
+                          <Calendar className="w-3.5 h-3.5 text-sono-500 shrink-0" />
+                          {ev.date || String(ev.year)}
                         </span>
-                      )}
-                    </div>
-                  </article>
-                ))}
+                        {ev.images.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setLightbox({ event: ev, index: 0 })}
+                            className="inline-flex items-center gap-1.5 text-sono-600 hover:text-navy-900 font-medium cursor-pointer whitespace-nowrap"
+                          >
+                            <Camera className="w-3.5 h-3.5" />
+                            View {ev.images.length} {ev.images.length === 1 ? "photo" : "photos"}
+                          </button>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </section>
           ))}
+        </div>
+      )}
+
+      {/* Event Photo Lightbox Modal */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-50 bg-navy-950/94 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6"
+          onClick={() => setLightbox(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Photo gallery for ${lightbox.event.title}`}
+        >
+          {/* Top Bar */}
+          <div
+            className="max-w-5xl w-full mx-auto flex items-start justify-between gap-4 text-white"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="min-w-0">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-sono-400">
+                {lightbox.event.region} · {lightbox.event.date || lightbox.event.year} · Photo{" "}
+                {lightbox.index + 1} / {lightbox.event.images.length}
+              </div>
+              <h3 className="font-display text-base sm:text-xl font-medium leading-snug mt-0.5 line-clamp-2">
+                {lightbox.event.title}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setLightbox(null)}
+              className="w-11 h-11 inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors shrink-0 cursor-pointer"
+              aria-label="Close photo lightbox"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+
+          {/* Center Image Stage */}
+          <div
+            className="relative flex-1 flex items-center justify-center my-4 min-h-0"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {lightbox.event.images.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setLightbox((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          index:
+                            (prev.index - 1 + prev.event.images.length) %
+                            prev.event.images.length,
+                        }
+                      : null
+                  )
+                }
+                className="absolute left-0 sm:left-4 z-10 w-11 h-11 inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
+                aria-label="Previous photo"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+            )}
+
+            <img
+              src={assetPath(lightbox.event.images[lightbox.index])}
+              alt={`${lightbox.event.title} — photo ${lightbox.index + 1}`}
+              className="max-h-[65vh] max-w-full w-auto rounded-xl shadow-2xl border border-white/15 object-contain"
+            />
+
+            {lightbox.event.images.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setLightbox((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          index: (prev.index + 1) % prev.event.images.length,
+                        }
+                      : null
+                  )
+                }
+                className="absolute right-0 sm:right-4 z-10 w-11 h-11 inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
+                aria-label="Next photo"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            )}
+          </div>
+
+          {/* Bottom Thumbnail Strip */}
+          {lightbox.event.images.length > 1 && (
+            <div
+              className="max-w-3xl w-full mx-auto flex items-center justify-center gap-2 overflow-x-auto pb-1"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {lightbox.event.images.map((img, idx) => (
+                <button
+                  key={img}
+                  type="button"
+                  onClick={() => setLightbox((prev) => (prev ? { ...prev, index: idx } : null))}
+                  className={`relative w-14 h-11 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
+                    idx === lightbox.index
+                      ? "border-sono-400 opacity-100 scale-105"
+                      : "border-transparent opacity-55 hover:opacity-90"
+                  }`}
+                  aria-label={`Jump to photo ${idx + 1}`}
+                >
+                  <img
+                    src={assetPath(img)}
+                    alt=""
+                    className="w-full h-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>

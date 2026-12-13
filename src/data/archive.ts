@@ -13,7 +13,7 @@ export interface ArchiveEvent {
   region: string;
   category: EventCategory;
   photoCount: number;
-  coverImage?: string;
+  images: string[];
 }
 
 export const archiveEvents: ArchiveEvent[] = [
@@ -26,7 +26,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "region": "Korea",
     "category": "International",
     "photoCount": 4,
-    "coverImage": "/images/events/korea-2026-1.jpeg"
+    "images": [
+      "/images/archive/ev-001-1.jpg",
+      "/images/archive/ev-001-2.jpg",
+      "/images/archive/ev-001-3.jpg",
+      "/images/archive/ev-001-4.jpg"
+    ]
   },
   {
     "id": 2,
@@ -37,7 +42,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "region": "Hong Kong",
     "category": "Academic & Institutional",
     "photoCount": 3,
-    "coverImage": "/images/events/hkcos-2026.jpeg"
+    "images": [
+      "/images/archive/ev-002-1.jpg",
+      "/images/archive/ev-002-2.jpg",
+      "/images/archive/ev-002-3.jpg"
+    ]
   },
   {
     "id": 3,
@@ -48,7 +57,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "region": "Macau",
     "category": "International",
     "photoCount": 4,
-    "coverImage": "/images/events/macau-2026.jpeg"
+    "images": [
+      "/images/archive/ev-003-1.jpg",
+      "/images/archive/ev-003-2.jpg",
+      "/images/archive/ev-003-3.jpg",
+      "/images/archive/ev-003-4.jpg"
+    ]
   },
   {
     "id": 4,
@@ -59,7 +73,9 @@ export const archiveEvents: ArchiveEvent[] = [
     "region": "Mainland China",
     "category": "International",
     "photoCount": 1,
-    "coverImage": "/images/events/chongqing-2026.jpeg"
+    "images": [
+      "/images/archive/ev-004-1.jpg"
+    ]
   },
   {
     "id": 5,
@@ -69,7 +85,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-005-1.jpg",
+      "/images/archive/ev-005-2.jpg"
+    ]
   },
   {
     "id": 6,
@@ -80,7 +100,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "region": "Hong Kong",
     "category": "Academic & Institutional",
     "photoCount": 3,
-    "coverImage": "/images/events/polyu-hkpa-2026.jpeg"
+    "images": [
+      "/images/archive/ev-006-1.jpg",
+      "/images/archive/ev-006-2.jpg",
+      "/images/archive/ev-006-3.jpg"
+    ]
   },
   {
     "id": 7,
@@ -90,7 +114,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Webinar",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-007-1.jpg",
+      "/images/archive/ev-007-2.jpg",
+      "/images/archive/ev-007-3.jpg"
+    ]
   },
   {
     "id": 8,
@@ -100,7 +129,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-008-1.jpg",
+      "/images/archive/ev-008-2.jpg"
+    ]
   },
   {
     "id": 9,
@@ -110,7 +143,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Macau",
     "category": "International",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-009-1.jpg",
+      "/images/archive/ev-009-2.jpg",
+      "/images/archive/ev-009-3.jpg",
+      "/images/archive/ev-009-4.jpg"
+    ]
   },
   {
     "id": 10,
@@ -120,7 +159,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-010-1.jpg",
+      "/images/archive/ev-010-2.jpg",
+      "/images/archive/ev-010-3.jpg"
+    ]
   },
   {
     "id": 11,
@@ -130,7 +174,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-011-1.jpg",
+      "/images/archive/ev-011-2.jpg"
+    ]
   },
   {
     "id": 12,
@@ -140,7 +188,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-012-1.jpg",
+      "/images/archive/ev-012-2.jpg",
+      "/images/archive/ev-012-3.jpg",
+      "/images/archive/ev-012-4.jpg"
+    ]
   },
   {
     "id": 13,
@@ -150,7 +204,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Malaysia",
     "category": "Webinar",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-013-1.jpg"
+    ]
   },
   {
     "id": 14,
@@ -160,7 +217,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Mainland China",
     "category": "International",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-014-1.jpg",
+      "/images/archive/ev-014-2.jpg",
+      "/images/archive/ev-014-3.jpg"
+    ]
   },
   {
     "id": 15,
@@ -170,7 +232,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-015-1.jpg",
+      "/images/archive/ev-015-2.jpg",
+      "/images/archive/ev-015-3.jpg"
+    ]
   },
   {
     "id": 16,
@@ -180,7 +247,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-016-1.jpg",
+      "/images/archive/ev-016-2.jpg",
+      "/images/archive/ev-016-3.jpg"
+    ]
   },
   {
     "id": 17,
@@ -190,7 +262,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-017-1.jpg",
+      "/images/archive/ev-017-2.jpg"
+    ]
   },
   {
     "id": 18,
@@ -200,7 +276,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-018-1.jpg",
+      "/images/archive/ev-018-2.jpg",
+      "/images/archive/ev-018-3.jpg"
+    ]
   },
   {
     "id": 19,
@@ -211,7 +292,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "region": "Taiwan",
     "category": "International",
     "photoCount": 2,
-    "coverImage": "/images/events/taiwan-2026.jpeg"
+    "images": [
+      "/images/archive/ev-019-1.jpg",
+      "/images/archive/ev-019-2.jpg"
+    ]
   },
   {
     "id": 20,
@@ -221,7 +305,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Webinar",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-020-1.jpg",
+      "/images/archive/ev-020-2.jpg"
+    ]
   },
   {
     "id": 21,
@@ -231,7 +319,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-021-1.jpg",
+      "/images/archive/ev-021-2.jpg"
+    ]
   },
   {
     "id": 22,
@@ -241,7 +333,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-022-1.jpg",
+      "/images/archive/ev-022-2.jpg"
+    ]
   },
   {
     "id": 23,
@@ -251,7 +347,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-023-1.jpg"
+    ]
   },
   {
     "id": 24,
@@ -261,7 +360,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-024-1.jpg"
+    ]
   },
   {
     "id": 25,
@@ -271,7 +373,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Macau",
     "category": "International",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-025-1.jpg",
+      "/images/archive/ev-025-2.jpg",
+      "/images/archive/ev-025-3.jpg"
+    ]
   },
   {
     "id": 26,
@@ -281,7 +388,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-026-1.jpg"
+    ]
   },
   {
     "id": 27,
@@ -291,7 +401,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-027-1.jpg"
+    ]
   },
   {
     "id": 28,
@@ -301,7 +414,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-028-1.jpg",
+      "/images/archive/ev-028-2.jpg",
+      "/images/archive/ev-028-3.jpg"
+    ]
   },
   {
     "id": 29,
@@ -311,7 +429,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-029-1.jpg",
+      "/images/archive/ev-029-2.jpg"
+    ]
   },
   {
     "id": 30,
@@ -321,7 +443,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-030-1.jpg",
+      "/images/archive/ev-030-2.jpg",
+      "/images/archive/ev-030-3.jpg"
+    ]
   },
   {
     "id": 31,
@@ -331,7 +458,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Webinar",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-031-1.jpg",
+      "/images/archive/ev-031-2.jpg",
+      "/images/archive/ev-031-3.jpg",
+      "/images/archive/ev-031-4.jpg"
+    ]
   },
   {
     "id": 32,
@@ -341,7 +474,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Mainland China",
     "category": "International",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-032-1.jpg",
+      "/images/archive/ev-032-2.jpg"
+    ]
   },
   {
     "id": 33,
@@ -351,7 +488,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-033-1.jpg",
+      "/images/archive/ev-033-2.jpg",
+      "/images/archive/ev-033-3.jpg",
+      "/images/archive/ev-033-4.jpg"
+    ]
   },
   {
     "id": 34,
@@ -361,7 +504,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-034-1.jpg",
+      "/images/archive/ev-034-2.jpg",
+      "/images/archive/ev-034-3.jpg",
+      "/images/archive/ev-034-4.jpg"
+    ]
   },
   {
     "id": 35,
@@ -371,7 +520,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Webinar",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-035-1.jpg"
+    ]
   },
   {
     "id": 36,
@@ -381,7 +533,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-036-1.jpg",
+      "/images/archive/ev-036-2.jpg",
+      "/images/archive/ev-036-3.jpg"
+    ]
   },
   {
     "id": 37,
@@ -391,7 +548,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-037-1.jpg",
+      "/images/archive/ev-037-2.jpg",
+      "/images/archive/ev-037-3.jpg",
+      "/images/archive/ev-037-4.jpg"
+    ]
   },
   {
     "id": 38,
@@ -401,7 +564,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-038-1.jpg",
+      "/images/archive/ev-038-2.jpg",
+      "/images/archive/ev-038-3.jpg",
+      "/images/archive/ev-038-4.jpg"
+    ]
   },
   {
     "id": 39,
@@ -411,7 +580,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-039-1.jpg",
+      "/images/archive/ev-039-2.jpg",
+      "/images/archive/ev-039-3.jpg"
+    ]
   },
   {
     "id": 40,
@@ -421,7 +595,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Mainland China",
     "category": "International",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-040-1.jpg"
+    ]
   },
   {
     "id": 41,
@@ -431,7 +608,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-041-1.jpg",
+      "/images/archive/ev-041-2.jpg",
+      "/images/archive/ev-041-3.jpg"
+    ]
   },
   {
     "id": 42,
@@ -441,7 +623,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-042-1.jpg",
+      "/images/archive/ev-042-2.jpg"
+    ]
   },
   {
     "id": 43,
@@ -451,7 +637,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-043-1.jpg",
+      "/images/archive/ev-043-2.jpg",
+      "/images/archive/ev-043-3.jpg",
+      "/images/archive/ev-043-4.jpg"
+    ]
   },
   {
     "id": 44,
@@ -461,7 +653,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-044-1.jpg",
+      "/images/archive/ev-044-2.jpg",
+      "/images/archive/ev-044-3.jpg"
+    ]
   },
   {
     "id": 45,
@@ -471,7 +668,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2026,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-045-1.jpg",
+      "/images/archive/ev-045-2.jpg",
+      "/images/archive/ev-045-3.jpg"
+    ]
   },
   {
     "id": 46,
@@ -481,7 +683,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-046-1.jpg",
+      "/images/archive/ev-046-2.jpg"
+    ]
   },
   {
     "id": 47,
@@ -491,7 +697,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-047-1.jpg",
+      "/images/archive/ev-047-2.jpg"
+    ]
   },
   {
     "id": 48,
@@ -501,7 +711,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Taiwan",
     "category": "International",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-048-1.jpg",
+      "/images/archive/ev-048-2.jpg",
+      "/images/archive/ev-048-3.jpg",
+      "/images/archive/ev-048-4.jpg"
+    ]
   },
   {
     "id": 49,
@@ -511,7 +727,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Taiwan",
     "category": "International",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-049-1.jpg",
+      "/images/archive/ev-049-2.jpg",
+      "/images/archive/ev-049-3.jpg",
+      "/images/archive/ev-049-4.jpg"
+    ]
   },
   {
     "id": 50,
@@ -521,7 +743,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Korea",
     "category": "International",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-050-1.jpg",
+      "/images/archive/ev-050-2.jpg",
+      "/images/archive/ev-050-3.jpg"
+    ]
   },
   {
     "id": 51,
@@ -531,7 +758,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-051-1.jpg"
+    ]
   },
   {
     "id": 52,
@@ -541,7 +771,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-052-1.jpg",
+      "/images/archive/ev-052-2.jpg",
+      "/images/archive/ev-052-3.jpg",
+      "/images/archive/ev-052-4.jpg",
+      "/images/archive/ev-052-5.jpg",
+      "/images/archive/ev-052-6.jpg"
+    ]
   },
   {
     "id": 53,
@@ -551,7 +789,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-053-1.jpg",
+      "/images/archive/ev-053-2.jpg"
+    ]
   },
   {
     "id": 54,
@@ -561,7 +803,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-054-1.jpg",
+      "/images/archive/ev-054-2.jpg",
+      "/images/archive/ev-054-3.jpg",
+      "/images/archive/ev-054-4.jpg",
+      "/images/archive/ev-054-5.jpg",
+      "/images/archive/ev-054-6.jpg"
+    ]
   },
   {
     "id": 55,
@@ -571,7 +821,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-055-1.jpg",
+      "/images/archive/ev-055-2.jpg",
+      "/images/archive/ev-055-3.jpg",
+      "/images/archive/ev-055-4.jpg",
+      "/images/archive/ev-055-5.jpg",
+      "/images/archive/ev-055-6.jpg"
+    ]
   },
   {
     "id": 56,
@@ -581,7 +839,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-056-1.jpg",
+      "/images/archive/ev-056-2.jpg",
+      "/images/archive/ev-056-3.jpg",
+      "/images/archive/ev-056-4.jpg",
+      "/images/archive/ev-056-5.jpg",
+      "/images/archive/ev-056-6.jpg"
+    ]
   },
   {
     "id": 57,
@@ -591,7 +857,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-057-1.jpg",
+      "/images/archive/ev-057-2.jpg",
+      "/images/archive/ev-057-3.jpg",
+      "/images/archive/ev-057-4.jpg",
+      "/images/archive/ev-057-5.jpg",
+      "/images/archive/ev-057-6.jpg"
+    ]
   },
   {
     "id": 58,
@@ -601,7 +875,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-058-1.jpg",
+      "/images/archive/ev-058-2.jpg",
+      "/images/archive/ev-058-3.jpg",
+      "/images/archive/ev-058-4.jpg"
+    ]
   },
   {
     "id": 59,
@@ -611,7 +891,17 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 8
+    "photoCount": 8,
+    "images": [
+      "/images/archive/ev-059-1.jpg",
+      "/images/archive/ev-059-2.jpg",
+      "/images/archive/ev-059-3.jpg",
+      "/images/archive/ev-059-4.jpg",
+      "/images/archive/ev-059-5.jpg",
+      "/images/archive/ev-059-6.jpg",
+      "/images/archive/ev-059-7.jpg",
+      "/images/archive/ev-059-8.jpg"
+    ]
   },
   {
     "id": 60,
@@ -621,7 +911,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-060-1.jpg",
+      "/images/archive/ev-060-2.jpg",
+      "/images/archive/ev-060-3.jpg",
+      "/images/archive/ev-060-4.jpg"
+    ]
   },
   {
     "id": 61,
@@ -631,7 +927,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Mainland China",
     "category": "International",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-061-1.jpg",
+      "/images/archive/ev-061-2.jpg",
+      "/images/archive/ev-061-3.jpg",
+      "/images/archive/ev-061-4.jpg"
+    ]
   },
   {
     "id": 62,
@@ -641,7 +943,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-062-1.jpg",
+      "/images/archive/ev-062-2.jpg",
+      "/images/archive/ev-062-3.jpg",
+      "/images/archive/ev-062-4.jpg"
+    ]
   },
   {
     "id": 63,
@@ -651,7 +959,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-063-1.jpg",
+      "/images/archive/ev-063-2.jpg",
+      "/images/archive/ev-063-3.jpg",
+      "/images/archive/ev-063-4.jpg",
+      "/images/archive/ev-063-5.jpg",
+      "/images/archive/ev-063-6.jpg"
+    ]
   },
   {
     "id": 64,
@@ -661,7 +977,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "Webinar",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-064-1.jpg"
+    ]
   },
   {
     "id": 65,
@@ -671,7 +990,17 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 8
+    "photoCount": 8,
+    "images": [
+      "/images/archive/ev-065-1.jpg",
+      "/images/archive/ev-065-2.jpg",
+      "/images/archive/ev-065-3.jpg",
+      "/images/archive/ev-065-4.jpg",
+      "/images/archive/ev-065-5.jpg",
+      "/images/archive/ev-065-6.jpg",
+      "/images/archive/ev-065-7.jpg",
+      "/images/archive/ev-065-8.jpg"
+    ]
   },
   {
     "id": 66,
@@ -681,7 +1010,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-066-1.jpg",
+      "/images/archive/ev-066-2.jpg",
+      "/images/archive/ev-066-3.jpg",
+      "/images/archive/ev-066-4.jpg",
+      "/images/archive/ev-066-5.jpg",
+      "/images/archive/ev-066-6.jpg"
+    ]
   },
   {
     "id": 67,
@@ -691,7 +1028,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-067-1.jpg"
+    ]
   },
   {
     "id": 68,
@@ -701,7 +1041,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "Webinar",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-068-1.jpg",
+      "/images/archive/ev-068-2.jpg",
+      "/images/archive/ev-068-3.jpg",
+      "/images/archive/ev-068-4.jpg"
+    ]
   },
   {
     "id": 69,
@@ -711,7 +1057,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-069-1.jpg",
+      "/images/archive/ev-069-2.jpg"
+    ]
   },
   {
     "id": 70,
@@ -721,7 +1071,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-070-1.jpg",
+      "/images/archive/ev-070-2.jpg",
+      "/images/archive/ev-070-3.jpg",
+      "/images/archive/ev-070-4.jpg"
+    ]
   },
   {
     "id": 71,
@@ -731,7 +1087,17 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 8
+    "photoCount": 8,
+    "images": [
+      "/images/archive/ev-071-1.jpg",
+      "/images/archive/ev-071-2.jpg",
+      "/images/archive/ev-071-3.jpg",
+      "/images/archive/ev-071-4.jpg",
+      "/images/archive/ev-071-5.jpg",
+      "/images/archive/ev-071-6.jpg",
+      "/images/archive/ev-071-7.jpg",
+      "/images/archive/ev-071-8.jpg"
+    ]
   },
   {
     "id": 72,
@@ -741,7 +1107,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-072-1.jpg",
+      "/images/archive/ev-072-2.jpg",
+      "/images/archive/ev-072-3.jpg",
+      "/images/archive/ev-072-4.jpg",
+      "/images/archive/ev-072-5.jpg",
+      "/images/archive/ev-072-6.jpg"
+    ]
   },
   {
     "id": 73,
@@ -751,7 +1125,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-073-1.jpg",
+      "/images/archive/ev-073-2.jpg",
+      "/images/archive/ev-073-3.jpg"
+    ]
   },
   {
     "id": 74,
@@ -761,7 +1140,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Mainland China",
     "category": "International",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-074-1.jpg",
+      "/images/archive/ev-074-2.jpg",
+      "/images/archive/ev-074-3.jpg",
+      "/images/archive/ev-074-4.jpg"
+    ]
   },
   {
     "id": 75,
@@ -771,7 +1156,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-075-1.jpg",
+      "/images/archive/ev-075-2.jpg"
+    ]
   },
   {
     "id": 76,
@@ -781,7 +1170,12 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 3
+    "photoCount": 3,
+    "images": [
+      "/images/archive/ev-076-1.jpg",
+      "/images/archive/ev-076-2.jpg",
+      "/images/archive/ev-076-3.jpg"
+    ]
   },
   {
     "id": 77,
@@ -791,7 +1185,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-077-1.jpg",
+      "/images/archive/ev-077-2.jpg",
+      "/images/archive/ev-077-3.jpg",
+      "/images/archive/ev-077-4.jpg"
+    ]
   },
   {
     "id": 78,
@@ -801,7 +1201,17 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 8
+    "photoCount": 8,
+    "images": [
+      "/images/archive/ev-078-1.jpg",
+      "/images/archive/ev-078-2.jpg",
+      "/images/archive/ev-078-3.jpg",
+      "/images/archive/ev-078-4.jpg",
+      "/images/archive/ev-078-5.jpg",
+      "/images/archive/ev-078-6.jpg",
+      "/images/archive/ev-078-7.jpg",
+      "/images/archive/ev-078-8.jpg"
+    ]
   },
   {
     "id": 79,
@@ -811,7 +1221,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-079-1.jpg"
+    ]
   },
   {
     "id": 80,
@@ -821,7 +1234,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-080-1.jpg",
+      "/images/archive/ev-080-2.jpg",
+      "/images/archive/ev-080-3.jpg",
+      "/images/archive/ev-080-4.jpg",
+      "/images/archive/ev-080-5.jpg",
+      "/images/archive/ev-080-6.jpg"
+    ]
   },
   {
     "id": 81,
@@ -831,7 +1252,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-081-1.jpg",
+      "/images/archive/ev-081-2.jpg"
+    ]
   },
   {
     "id": 82,
@@ -841,7 +1266,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-082-1.jpg"
+    ]
   },
   {
     "id": 83,
@@ -851,7 +1279,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-083-1.jpg",
+      "/images/archive/ev-083-2.jpg",
+      "/images/archive/ev-083-3.jpg",
+      "/images/archive/ev-083-4.jpg"
+    ]
   },
   {
     "id": 84,
@@ -861,7 +1295,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-084-1.jpg",
+      "/images/archive/ev-084-2.jpg",
+      "/images/archive/ev-084-3.jpg",
+      "/images/archive/ev-084-4.jpg"
+    ]
   },
   {
     "id": 85,
@@ -871,7 +1311,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2025,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-085-1.jpg"
+    ]
   },
   {
     "id": 86,
@@ -881,7 +1324,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-086-1.jpg",
+      "/images/archive/ev-086-2.jpg",
+      "/images/archive/ev-086-3.jpg",
+      "/images/archive/ev-086-4.jpg",
+      "/images/archive/ev-086-5.jpg",
+      "/images/archive/ev-086-6.jpg"
+    ]
   },
   {
     "id": 87,
@@ -891,7 +1342,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-087-1.jpg",
+      "/images/archive/ev-087-2.jpg",
+      "/images/archive/ev-087-3.jpg",
+      "/images/archive/ev-087-4.jpg",
+      "/images/archive/ev-087-5.jpg",
+      "/images/archive/ev-087-6.jpg"
+    ]
   },
   {
     "id": 88,
@@ -901,7 +1360,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-088-1.jpg",
+      "/images/archive/ev-088-2.jpg",
+      "/images/archive/ev-088-3.jpg",
+      "/images/archive/ev-088-4.jpg",
+      "/images/archive/ev-088-5.jpg",
+      "/images/archive/ev-088-6.jpg"
+    ]
   },
   {
     "id": 89,
@@ -911,7 +1378,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-089-1.jpg",
+      "/images/archive/ev-089-2.jpg",
+      "/images/archive/ev-089-3.jpg",
+      "/images/archive/ev-089-4.jpg",
+      "/images/archive/ev-089-5.jpg",
+      "/images/archive/ev-089-6.jpg"
+    ]
   },
   {
     "id": 90,
@@ -921,7 +1396,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-090-1.jpg",
+      "/images/archive/ev-090-2.jpg",
+      "/images/archive/ev-090-3.jpg",
+      "/images/archive/ev-090-4.jpg",
+      "/images/archive/ev-090-5.jpg",
+      "/images/archive/ev-090-6.jpg"
+    ]
   },
   {
     "id": 91,
@@ -931,7 +1414,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-091-1.jpg",
+      "/images/archive/ev-091-2.jpg",
+      "/images/archive/ev-091-3.jpg",
+      "/images/archive/ev-091-4.jpg"
+    ]
   },
   {
     "id": 92,
@@ -941,7 +1430,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-092-1.jpg",
+      "/images/archive/ev-092-2.jpg",
+      "/images/archive/ev-092-3.jpg",
+      "/images/archive/ev-092-4.jpg",
+      "/images/archive/ev-092-5.jpg",
+      "/images/archive/ev-092-6.jpg"
+    ]
   },
   {
     "id": 93,
@@ -951,7 +1448,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-093-1.jpg",
+      "/images/archive/ev-093-2.jpg",
+      "/images/archive/ev-093-3.jpg",
+      "/images/archive/ev-093-4.jpg",
+      "/images/archive/ev-093-5.jpg",
+      "/images/archive/ev-093-6.jpg"
+    ]
   },
   {
     "id": 94,
@@ -961,7 +1466,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-094-1.jpg",
+      "/images/archive/ev-094-2.jpg",
+      "/images/archive/ev-094-3.jpg",
+      "/images/archive/ev-094-4.jpg",
+      "/images/archive/ev-094-5.jpg",
+      "/images/archive/ev-094-6.jpg"
+    ]
   },
   {
     "id": 95,
@@ -971,7 +1484,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-095-1.jpg",
+      "/images/archive/ev-095-2.jpg",
+      "/images/archive/ev-095-3.jpg",
+      "/images/archive/ev-095-4.jpg"
+    ]
   },
   {
     "id": 96,
@@ -981,7 +1500,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-096-1.jpg",
+      "/images/archive/ev-096-2.jpg",
+      "/images/archive/ev-096-3.jpg",
+      "/images/archive/ev-096-4.jpg",
+      "/images/archive/ev-096-5.jpg",
+      "/images/archive/ev-096-6.jpg"
+    ]
   },
   {
     "id": 97,
@@ -991,7 +1518,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-097-1.jpg",
+      "/images/archive/ev-097-2.jpg",
+      "/images/archive/ev-097-3.jpg",
+      "/images/archive/ev-097-4.jpg",
+      "/images/archive/ev-097-5.jpg",
+      "/images/archive/ev-097-6.jpg"
+    ]
   },
   {
     "id": 98,
@@ -1001,7 +1536,10 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 1
+    "photoCount": 1,
+    "images": [
+      "/images/archive/ev-098-1.jpg"
+    ]
   },
   {
     "id": 99,
@@ -1011,7 +1549,15 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-099-1.jpg",
+      "/images/archive/ev-099-2.jpg",
+      "/images/archive/ev-099-3.jpg",
+      "/images/archive/ev-099-4.jpg",
+      "/images/archive/ev-099-5.jpg",
+      "/images/archive/ev-099-6.jpg"
+    ]
   },
   {
     "id": 100,
@@ -1021,7 +1567,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Asia-Pacific",
     "category": "Academic & Institutional",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-100-1.jpg",
+      "/images/archive/ev-100-2.jpg",
+      "/images/archive/ev-100-3.jpg",
+      "/images/archive/ev-100-4.jpg"
+    ]
   },
   {
     "id": 101,
@@ -1031,7 +1583,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-101-1.jpg",
+      "/images/archive/ev-101-2.jpg",
+      "/images/archive/ev-101-3.jpg",
+      "/images/archive/ev-101-4.jpg"
+    ]
   },
   {
     "id": 102,
@@ -1041,7 +1599,11 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Malaysia",
     "category": "Webinar",
-    "photoCount": 2
+    "photoCount": 2,
+    "images": [
+      "/images/archive/ev-102-1.jpg",
+      "/images/archive/ev-102-2.jpg"
+    ]
   },
   {
     "id": 103,
@@ -1051,7 +1613,13 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "AADUM Course",
-    "photoCount": 4
+    "photoCount": 4,
+    "images": [
+      "/images/archive/ev-103-1.jpg",
+      "/images/archive/ev-103-2.jpg",
+      "/images/archive/ev-103-3.jpg",
+      "/images/archive/ev-103-4.jpg"
+    ]
   },
   {
     "id": 104,
@@ -1061,6 +1629,14 @@ export const archiveEvents: ArchiveEvent[] = [
     "year": 2024,
     "region": "Hong Kong",
     "category": "Academic & Institutional",
-    "photoCount": 6
+    "photoCount": 6,
+    "images": [
+      "/images/archive/ev-104-1.jpg",
+      "/images/archive/ev-104-2.jpg",
+      "/images/archive/ev-104-3.jpg",
+      "/images/archive/ev-104-4.jpg",
+      "/images/archive/ev-104-5.jpg",
+      "/images/archive/ev-104-6.jpg"
+    ]
   }
 ];

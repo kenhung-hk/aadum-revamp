@@ -11,10 +11,13 @@ description: >-
 
 All historical workshops, lectures, and symposia displayed on `/events/archive` live in `src/data/archive.ts` (`archiveEvents` array, sorted newest first).
 
-## 1. Save & Optimize Cover Photography (Optional)
-- If the user provides event photos, save the best landscape photo (`4:3` or `16:9` preferred) in `public/images/events/` with a clean lowercase kebab-case filename:
-  - Example: `public/images/events/hkpa-shoulder-2027.jpeg`
-- If an image is larger than ~1.5 MB, resize it cleanly before committing (e.g. max width `1600px` via `sips -Z 1600 <file>` on macOS) so GitHub Pages stays fast.
+## 1. Save & Optimize Event Photography
+- Save uploaded event photos into `public/images/archive/` using clean sequential filenames matching the new event's `id`:
+  - Example: `public/images/archive/ev-105-1.jpg`, `public/images/archive/ev-105-2.jpg`
+- Resize images to max `1080px` (quality ~76–80 JPEG) so GitHub Pages stays fast:
+  ```bash
+  sips -Z 1080 -s format jpeg -s formatOptions 78 <file> --out public/images/archive/ev-105-1.jpg
+  ```
 
 ## 2. Prepend Entry to `src/data/archive.ts`
 Add the new `ArchiveEvent` object at the **top** of `archiveEvents` in `src/data/archive.ts`:
@@ -26,8 +29,8 @@ Add the new `ArchiveEvent` object at the **top** of `archiveEvents` in `src/data
   - **Note**: If introducing a new year (e.g. `2027`), also add it to the `years` array in `src/components/ArchiveExplorer.tsx` and the year counter cards in `src/app/events/archive/page.tsx`.
 - `region`: use one of the existing filter values when matching (`"Hong Kong"`, `"Korea"`, `"Taiwan"`, `"Macau"`, `"Mainland China"`, `"Malaysia"`, `"Asia-Pacific"`). If adding a new country/region, also add it to `regions` in `src/components/ArchiveExplorer.tsx`.
 - `category`: one of `"AADUM Course" | "Academic & Institutional" | "International" | "Webinar"`.
-- `photoCount`: number of documented photos (`0` if none).
-- `coverImage`: optional `"/images/events/<slug>.jpeg"`.
+- `photoCount`: equals `images.length`.
+- `images`: array of local paths (e.g. `["/images/archive/ev-105-1.jpg", "/images/archive/ev-105-2.jpg"]`). All thumbnails and the full-screen lightbox render automatically from this array.
 
 ## 3. Update Marquee Gallery & Stats (Optional)
 - For major international fellowships or flagship hospital/university workshops, optionally feature the photo in `featuredGallery` inside `src/data/site.ts`.
